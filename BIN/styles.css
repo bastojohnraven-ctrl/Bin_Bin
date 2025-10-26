@@ -1,0 +1,221 @@
+:root {
+  --primary: #4e54c8;
+  --secondary: #8f94fb;
+  --glass-bg: rgba(30,34,53,0.78);
+  --glass-blur: 12px;
+  --card-hover: rgba(79, 230, 255, 0.13);
+  --text-main: #e2e7ef;
+  --text-subtle: #adb5c7;
+  --accent: #fff176;
+}
+
+/* Reset some defaults */
+body, h1, h2, p, ul, li, article, section, header, footer, button {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', Arial, sans-serif;
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header styles */
+header {
+  background: linear-gradient(90deg, #232526 60%, #007bff 100%);
+  padding: 2.5rem 0 1.2rem 0;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.16);
+}
+
+.header-flex {
+ display: flex;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  justify-content: space-between;
+}
+.header-center-block {
+  grid-column: 2 / 3;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Center h1 using grid column */
+.header-title-center {
+  grid-column: 2 / 3;
+  justify-self: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #fff 70%, #ffd700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+}
+
+.signup-btn {
+  grid-column: 3 / 4;
+  justify-self: end;
+  padding: 0.7em 2em;
+  background: linear-gradient(90deg, #ff9800 0%, #ff5e62 100%);
+  color: #fff;
+  border: none;
+  border-radius: 2em;
+  box-shadow: 0 4px 16px rgba(255, 94, 98, 0.18);
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.22s, transform 0.15s, box-shadow 0.2s;
+  margin-right: -20.00em;
+  outline: none;
+}
+
+.signup-btn:hover, .signup-btn:focus {
+  background: linear-gradient(90deg, #ff5e62 0%, #ff9800 100%);
+  transform: scale(1.07);
+  box-shadow: 0 6px 24px rgba(255, 94, 98, 0.28);
+}
+
+.subtitle {
+  color: #d0eaff;
+  font-size: 1.15rem;
+  text-align: center;
+  margin-right: 32em;
+  margin-top: 0.7em;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .header-flex {
+    grid-template-columns: 1fr;
+    padding: 0 0.8rem;
+  }
+  .header-center-block {
+    grid-column: 1 / 2;
+    justify-self: center;
+    align-items: center;
+    width: 100%;
+  }
+  .header-title-center {
+    font-size: 2rem;
+  }
+  .signup-btn {
+    grid-column: 1 / 2;
+    justify-self: end;
+    width: 100%;
+    margin: 0.7em 0 0 0;
+  }
+}
+/* Games list styling */
+.games-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+  gap: 2.2rem;
+  padding: 2.5rem 2vw 2rem 2vw;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.game-card {
+  background: rgba(34, 40, 49, 0.94);
+  border-radius: 1.4em;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.24), 0 1.5px 12px #007bff22;
+  overflow: hidden;
+  transition: transform 0.17s, box-shadow 0.18s;
+  will-change: transform;
+  cursor: pointer;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.game-card:hover, .game-card:focus-within {
+  transform: translateY(-8px) scale(1.035);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.36), 0 2px 32px #ffd70022;
+  border-color: #ffd700;
+}
+
+.game-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  border-radius: 1.4em 1.4em 0 0;
+  transition: filter 0.2s;
+}
+
+.game-card:hover img, .game-card:focus-within img {
+  filter: brightness(1.08) saturate(1.15) drop-shadow(0 0 8px #ffd70055);
+}
+
+.game-info {
+  padding: 1.3em 1.1em 1.1em 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.game-info h2 {
+  font-size: 1.4rem;
+  color: #ffd700;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.2em;
+  text-shadow: 0 1px 8px #6e6e6e44;
+}
+
+.game-info p {
+  color: #f8fafc;
+  font-size: 1.05rem;
+  opacity: 0.92;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+/* Footer styles */
+footer {
+  margin-top: auto;
+  background: #232526;
+  color: #ffd700;
+  text-align: center;
+  padding: 1.2rem 0 1.1rem 0;
+  font-size: 1.03rem;
+  letter-spacing: 0.05em;
+  box-shadow: 0 -2px 14px 0 #00000044;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .header-flex {
+    grid-template-columns: 1fr;
+    padding: 0 0.8rem;
+  }
+  .header-title-center {
+    grid-column: 1 / 2;
+    justify-self: center;
+    font-size: 2rem;
+  }
+  .signup-btn {
+    grid-column: 1 / 2;
+    justify-self: end;
+    width: 100%;
+    margin: 0.7em 0 0 0;
+  }
+  .games-list {
+    gap: 1.4rem;
+    padding: 1.2rem 0.5rem;
+  }
+  .game-card img {
+    height: 160px;
+  }
+}
